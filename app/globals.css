@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+/* ============================================================
+   V7 Hotel — "Espresso & Bone" Design System
+   Tailwind CSS v4 CSS-first @theme configuration
+   ============================================================ */
+
+@theme {
+  /* ----------------------------------------------------------
+     Color Tokens — Espresso & Bone Palette
+     No raw hex values in components — always use these tokens
+     ---------------------------------------------------------- */
+
+  /* Backgrounds & Surfaces */
+  --color-background: #F2EDE4;    /* Page canvas — warm bone */
+  --color-surface:    #E4DDD2;    /* Card backgrounds, dividers */
+  --color-foreground: #FDFAF5;    /* Contrast surfaces, modals, form backgrounds */
+
+  /* Brand Colors */
+  --color-primary:       #6B3F26; /* CTA buttons, links, key actions */
+  --color-primary-hover: #8B5A3A; /* Hover & active states for primary */
+  --color-secondary:     #3B2314; /* Headings, primary text */
+  --color-muted:         #8A7060; /* Secondary text, captions, labels */
+  --color-accent:        #A0522D; /* Highlights, selected states, badges */
+
+  /* Semantic Status Colors */
+  --color-success: #4A7C59; /* Available status, success states */
+  --color-warning: #C9882A; /* Reserved status, pending states */
+  --color-danger:  #B94040; /* Error states, occupied/dirty */
+  --color-info:    #3A6EA5; /* Informational banners */
+
+  /* UI Chrome */
+  --color-border: #D4C9BB; /* Input borders, dividers, table rules */
+
+  /* Room Status Backgrounds (dashboard) */
+  --color-status-available-bg: #EBF3EE;
+  --color-status-reserved-bg:  #FDF3E3;
+  --color-status-occupied-bg:  #E8F0F9;
+  --color-status-dirty-bg:     #F9EBEB;
+
+  /* ----------------------------------------------------------
+     Typography
+     ---------------------------------------------------------- */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans:    var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), "JetBrains Mono", "Fira Code", monospace;
+
+  /* Type Scale */
+  --text-display: clamp(3.5rem, 8vw, 4.5rem); /* 56–72px — hero only */
+  --text-h1:      2.25rem;   /* 36px */
+  --text-h2:      1.75rem;   /* 28px */
+  --text-h3:      1.375rem;  /* 22px */
+  --text-body-lg: 1.125rem;  /* 18px */
+  --text-body:    1rem;      /* 16px */
+  --text-sm:      0.875rem;  /* 14px */
+  --text-xs:      0.75rem;   /* 12px */
+
+  /* ----------------------------------------------------------
+     Spacing Scale — base 4px, all multiples
+     ---------------------------------------------------------- */
+  --spacing-1:  0.25rem;  /* 4px  */
+  --spacing-2:  0.5rem;   /* 8px  */
+  --spacing-3:  0.75rem;  /* 12px */
+  --spacing-4:  1rem;     /* 16px */
+  --spacing-6:  1.5rem;   /* 24px */
+  --spacing-8:  2rem;     /* 32px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+  --spacing-24: 6rem;     /* 96px */
+  --spacing-32: 8rem;     /* 128px */
+  --spacing-40: 10rem;    /* 160px */
+  --spacing-44: 11rem;    /* 176px */
+  --spacing-48: 12rem;    /* 192px */
+
+  /* ----------------------------------------------------------
+     Border Radius
+     ---------------------------------------------------------- */
+  --radius-badge:  0.25rem; /* 4px  — badges */
+  --radius-input:  0.375rem;/* 6px  — buttons, inputs */
+  --radius-card:   0.5rem;  /* 8px  — cards, modals */
+  --radius-xl:     1rem;    /* 16px — larger containers */
+
+  /* ----------------------------------------------------------
+     Shadows
+     ---------------------------------------------------------- */
+  --shadow-card:  0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-nav:   0 2px 8px rgba(59, 35, 20, 0.08);
+
+  /* ----------------------------------------------------------
+     Transitions
+     ---------------------------------------------------------- */
+  --transition-hover: 150ms ease-in-out;
+  --transition-panel: 250ms ease;
+
+  /* ----------------------------------------------------------
+     Z-Index Scale
+     ---------------------------------------------------------- */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 20;
+  --z-drawer:  40;
+  --z-modal:   100;
+  --z-toast:   1000;
+
+  /* ----------------------------------------------------------
+     Animation Keyframes
+     ---------------------------------------------------------- */
+  --animate-fade-up:    fade-up 0.4s ease-out both;
+  --animate-fade-in:    fade-in 0.25s ease-out both;
+  --animate-slide-in-r: slide-in-right 0.25s ease-out both;
+  --animate-slide-in-b: slide-in-bottom 0.3s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slide-in-bottom {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ============================================================
+   Dark variant — class-based
+   ============================================================ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   Base Layer — Global Resets & Defaults
+   ============================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Prevent iOS auto-zoom on input focus */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+    min-height: 100dvh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-delay: -1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      background-attachment: initial !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+
+  /* Focus rings — always visible, accessible */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-input);
+  }
+
+  /* Remove outline for mouse users, preserve for keyboard */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Interactive elements cursor */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a,
+  label[for],
+  select,
+  [tabindex]:not([tabindex="-1"]) {
+    cursor: pointer;
+  }
+
+  /* Disabled elements */
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Smooth scrolling — respect reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Reduce all animations for prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Typography defaults */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--color-secondary);
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  /* Monospace for booking refs, invoice IDs */
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Images */
+  img, svg, video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Table base */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  /* Input base */
+  input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+  }
+}
+
+/* ============================================================
+   Component Layer — Reusable Patterns
+   ============================================================ */
+@layer components {
+  /* Room Status Badges */
+  .status-available {
+    color: var(--color-success);
+    background-color: var(--color-status-available-bg);
+  }
+
+  .status-reserved {
+    color: var(--color-warning);
+    background-color: var(--color-status-reserved-bg);
+  }
+
+  .status-occupied {
+    color: var(--color-info);
+    background-color: var(--color-status-occupied-bg);
+  }
+
+  .status-dirty {
+    color: var(--color-danger);
+    background-color: var(--color-status-dirty-bg);
+  }
+
+  /* Display type — Cormorant Garamond for hero/landing */
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Booking ref / invoice ID mono display */
+  .font-ref {
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ============================================================
+   Accessibility — Reduced Motion (WCAG 2.3.3)
+   Disables framer-motion and CSS transitions for users who
+   prefer reduced motion in their OS/browser settings.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
